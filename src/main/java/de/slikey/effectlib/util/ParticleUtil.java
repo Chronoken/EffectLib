@@ -36,7 +36,14 @@ public class ParticleUtil {
 			case "townaura", "town_aura" -> Particle.MYCELIUM;
 			case "enchantmenttable", "enchantment_table" -> Particle.ENCHANT;
 			case "reddust", "redstone" -> Particle.DUST;
-			case "snowballpoof", "snowshovel", "snow_shovel", "snowball" -> Particle.ITEM_SNOWBALL;
+			case "snowballpoof", "snowshovel", "snow_shovel", "snowball" -> {
+				// todo ITEM_SNOWBALL removed in min 26.4.
+				try {
+					yield Particle.ITEM_SNOWBALL;
+				} catch (NoSuchFieldError _) {
+					yield null;
+				}
+			}
 			case "slime" -> Particle.ITEM_SLIME;
 			case "iconcrack", "item_crack" -> Particle.ITEM;
 			case "blockcrack", "blockdust", "block_dust", "block_crack" -> Particle.BLOCK;
