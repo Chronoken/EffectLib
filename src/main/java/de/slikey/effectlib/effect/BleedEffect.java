@@ -45,7 +45,7 @@ public class BleedEffect extends Effect {
         }
 
         location.add(0, RandomUtils.random.nextFloat() * height, 0);
-        location.getWorld().playEffect(location, org.bukkit.Effect.STEP_SOUND, material);
+        location.getWorld().playEffect(location, org.bukkit.Effect.DESTROY_BLOCK, material);
 
         Entity entity = getEntity();
         if (hurt && entity instanceof LivingEntity le) le.playHurtAnimation(0);

@@ -37,18 +37,14 @@ public record ParticleOptions(
     public Object resolve(@NotNull Particle particle) {
         Class<?> type = particle.getDataType();
 
-        try {
-            if (type == Particle.Geyser.class) {
-                if (geyserWaterBlocks == null) return null;
-                return new Particle.Geyser(geyserWaterBlocks);
-            }
+        if (type == Particle.Geyser.class) {
+            if (geyserWaterBlocks == null) return null;
+            return new Particle.Geyser(geyserWaterBlocks);
+        }
 
-            if (type == Particle.GeyserBase.class) {
-                if (geyserWaterBlocks == null || geyserBurstImpulse == null) return null;
-                return new Particle.GeyserBase(geyserWaterBlocks, geyserBurstImpulse);
-            }
-        } catch (NoClassDefFoundError ignored) {
-            // This allows for minimal 26.1 support.
+        if (type == Particle.GeyserBase.class) {
+            if (geyserWaterBlocks == null || geyserBurstImpulse == null) return null;
+            return new Particle.GeyserBase(geyserWaterBlocks, geyserBurstImpulse);
         }
 
         if (type == Color.class) {
